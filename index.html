@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Valentine Psychological Experiment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div class="pulse-bg" aria-hidden="true"></div>
+
+  <section id="screen1" class="screen visible" data-screen="1">
+    <div class="content">
+      <h1>Welcome</h1>
+      <input type="text" id="recipientName" class="recipient-input" placeholder="Enter your name" maxlength="50" autocomplete="off" aria-describedby="recipientError" />
+      <p class="recipient-error" id="recipientError" role="alert" aria-live="polite"></p>
+      <p class="subtitle">
+        You have been selected to take part in a 3-minute psychological experiment. Your responses are anonymous but highly important.
+      </p>
+      <button type="button" class="btn btn-primary" id="beginBtn">Begin Experiment</button>
+    </div>
+  </section>
+
+  <section id="screen2" class="screen hidden" data-screen="2">
+    <div class="content">
+      <p class="question-progress" id="questionProgress">Question 1 of 5</p>
+      <h1>Answer quickly. Trust your instinct.</h1>
+
+      <div class="question-step active" data-step="1">
+        <div class="question-block">
+          <div class="choice-row">
+            <button type="button" class="choice-btn" data-q="1" data-choice="ocean">Ocean 🌊</button>
+            <span class="choice-or">or</span>
+            <button type="button" class="choice-btn" data-q="1" data-choice="mountains">Mountains 🏔️</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-step" data-step="2">
+        <div class="question-block">
+          <div class="choice-row">
+            <button type="button" class="choice-btn" data-q="2" data-choice="mornings">Sunrise 🌅</button>
+            <span class="choice-or">or</span>
+            <button type="button" class="choice-btn" data-q="2" data-choice="nights">Sunset 🌇</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-step" data-step="3">
+        <div class="question-block">
+          <div class="choice-row">
+            <button type="button" class="choice-btn" data-q="3" data-choice="comfort">Adventure 🎢</button>
+            <span class="choice-or">or</span>
+            <button type="button" class="choice-btn" data-q="3" data-choice="adventure">Chill 🛋️</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-step" data-step="4">
+        <div class="question-block">
+          <div class="choice-row">
+            <button type="button" class="choice-btn" data-q="4" data-choice="stability">Indoor 📺</button>
+            <span class="choice-or">or</span>
+            <button type="button" class="choice-btn" data-q="4" data-choice="spontaneity">Outdoor 🌳</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-step" data-step="5">
+        <div class="question-block">
+          <div class="choice-row">
+            <button type="button" class="choice-btn" data-q="5" data-choice="coffee">Coffee ☕</button>
+            <span class="choice-or">or</span>
+            <button type="button" class="choice-btn" data-q="5" data-choice="midnight">Wine 🍷</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="submitChoicesBtn">Submit responses</button>
+    </div>
+  </section>
+
+  <section id="screen3" class="screen hidden" data-screen="3">
+    <div class="content">
+      <p class="analysis-text">Analyzing your responses… 🔬</p>
+      <div class="scan-line"></div>
+      <div class="dots">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="result-prompt" id="resultPrompt">Interesting. Based on your responses…</p>
+      <button type="button" class="btn btn-primary" id="seeResultBtn">See Result</button>
+    </div>
+  </section>
+
+  <section id="screen4" class="screen hidden" data-screen="4">
+    <div class="content">
+      <h1 class="reveal-headline">Result: High Chemistry Detected <span class="heart">❤️</span></h1>
+      <p class="reveal-compatibility" id="revealCompatibility"></p>
+      <p class="subtitle reveal-subtitle">Recommended action: Accept Valentine invitation.</p>
+      <div class="reveal-buttons" id="revealButtons">
+        <button type="button" class="btn btn-accept" id="acceptBtnYes">Yes 💌</button>
+        <button type="button" class="btn btn-no" id="noBtn">No</button>
+      </div>
+      <p class="accepted-message" id="acceptedMessage" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="hearts-float" id="heartsFloat" aria-hidden="true"></div>
+  <div class="celebration-overlay" id="celebrationOverlay" aria-hidden="true"></div>
+
+  <div class="modal-overlay" id="dateModal" role="dialog" aria-modal="true" aria-labelledby="dateModalTitle" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeDateModal" aria-label="Close">×</button>
+      <h2 class="modal-title" id="dateModalTitle">You're invited 💌</h2>
+      <div class="modal-letter">
+        <p class="modal-greeting">Dear <span id="modalRecipient">you</span>,</p>
+        <p class="modal-body">I'd love to see you on February 14 at 5 PM.<br />Dress code: Red 😉<br />Promise it'll be worth being on time!</p>
+        <p class="modal-sign-off">Looking forward to it,<br /><strong>Mark</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
